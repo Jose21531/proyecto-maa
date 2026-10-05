@@ -1,0 +1,8 @@
+zonificacion
+116
+"DB_ID",I,1,4,0,10,0,,"","",,"Blank",
+"ZONA",I,5,4,0,10,0,,"","",,"Blank",
+"macrozona",C,9,30,0,30,0,,"","",,"Blank",
+"Shape_Area",R,39,8,0,19,11,,"","",,"Blank",
+"CARACT",C,47,20,0,20,0,,"","",,"Blank",
+"DETALLE",C,67,50,0,50,0,,"","",,"Blank",
