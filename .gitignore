@@ -10,3 +10,15 @@ venv/
 
 .DS_Store
 Thumbs.db
+
+# Metadatos y bloqueos temporales de los datos SIG
+data/**/__MACOSX/
+data/EOD GRAN CCP FINAL/**/*.lock
+
+# Archivos originales reconstruibles desde las copias comprimidas.
+data/Casen/casen_2017.dta/casen_2017.dta
+data/Censo/csv-hogares-censo-2017/microdato_censo2017-hogares/Microdato_Censo2017-Hogares.csv
+data/Censo/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv
+data/Censo/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv.gz
+data/Censo/csv-viviendas-censo-2017/microdato_censo2017-viviendas/Microdato_Censo2017-Viviendas.csv
+data/Synthetic Population*/personas_geo_v1.dbf
