@@ -1,0 +1,28 @@
+Variable Censo,Nivel persona/hogar,Disponible actualmente en población sintética,Recuperable,Registros vinculados,No aplicables o missing codificados,Potencial utilidad,Observaciones
+P07,persona,Sí: PARENTESCO,"Sí, llave completa; considerar universo/códigos especiales",721364,0,Composición y jefatura,CASEN/EOD: jefatura y hogar
+P08,persona,Sí: SEXO,"Sí, llave completa; considerar universo/códigos especiales",721364,0,Demografía,CASEN/EOD: sexo
+P09,persona,Sí: EDAD,"Sí, llave completa; considerar universo/códigos especiales",721364,136,Ciclo de vida,CASEN/EOD: edad
+P10,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,6216,Residencia habitual,No es geolocalización precisa
+P11,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,15347,Movilidad residencial previa,Universo y año de referencia
+P12,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,8965,Lugar de nacimiento,Interés secundario
+P13,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,12577,Asistencia educativa,CASEN e3/asiste; revisar universo
+P14,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,43944,Curso aprobado,CASEN e6b/EOD EscolaridadCurso; recodificar
+P15,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,35193,Nivel educacional,CASEN e6a/EOD EscolaridadNivel; categorías distintas
+P15A,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,41122,Nivel completado,Complementa P15
+ESCOLARIDAD,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,18178,Años de escolaridad,"CASEN esc, restringir edad aplicable"
+P16,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,15449,Pueblo originario,Relevancia por evaluar
+P17,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,145910,Actividad en semana anterior,CASEN activ/EOD actividades; definición diferente
+P18,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,416256,Rama económica,Solo universo aplicable; categorías amplias
+P19,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,422481,Hijos nacidos vivos,Aplicación limitada
+P20,persona,No,"Sí, llave completa; considerar universo/códigos especiales",721364,507901,Hijos vivos,Aplicación limitada
+TIPO_HOGAR,hogar,No,"Sí, llave completa; considerar universo/códigos especiales",236549,393,Estructura del hogar,Puede derivarse de parentesco; códigos censales
+TIPO_OPERATIVO,hogar,No,"Sí, llave completa; considerar universo/códigos especiales",236549,0,Filtro de hogares particulares,No predictor socioeconómico
+P01,vivienda,Parcial: CASA/DEPTO,"Sí, llave completa; considerar universo/códigos especiales",256016,0,Tipo de vivienda,CASEN v1/EOD TipoVivienda; agregar clases
+P02,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,0,Ocupación de vivienda,Filtrar viviendas sin hogar
+P03A,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,26275,Material de muros,CASEN v2; revisar categorías
+P03B,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,26816,Material de techo,Definición entre fuentes
+P03C,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,27063,Material de piso,CASEN v4; agregación necesaria
+P04,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,31924,Dormitorios,CASEN v27a; definición de piezas
+P05,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,26874,Agua,CASEN v20; revisar categorías
+CANT_HOG,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,393,Número de hogares en vivienda,No es tamaño del hogar
+CANT_PER,vivienda,No,"Sí, llave completa; considerar universo/códigos especiales",256016,0,Número de personas en vivienda,No es tamaño del hogar si hay varios hogares

@@ -1,0 +1,4 @@
+unidad,n,llave,duplicados
+persona,721364,ID_ZONA_LO + NVIV + NHOGAR + PERSONAN,0
+hogar identificado en personas,236549,ID_ZONA_LO + NVIV + NHOGAR,0
+vivienda del shapefile hogares,256016,ID_ZONA_LO + NVIV,0

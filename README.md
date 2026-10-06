@@ -1,153 +1,44 @@
-# Proyecto Semestral — ML y BI
+# Proyecto semestral · Machine Learning y Business Intelligence
 
-## Descripción
+**Integrantes:** Rayen Muñoz y José Luis Erices.
 
-Repositorio correspondiente al proyecto semestral de la asignatura
-**MACHINE LEARNING Y BUSINESS INTELLIGENCE**.
+## Propósito
 
-## Integrantes
+Enriquecer una población sintética georreferenciada construida por Moreno (2021) con Censo 2017 y atributos estimados con CASEN 2017 y EOD 2015. **El producto del proyecto es la población sintética enriquecida y una herramienta BI**; podrá utilizarse después como insumo de microsimulación de actividades y movilidad. El avance actual cierra la auditoría descriptiva y la arquitectura conceptual; todavía no integra atributos ni entrena modelos.
 
-- Rayen Muñoz
-- José Luis Erices
+La población sintética requiere atributos de personas y hogares para representar restricciones y decisiones cotidianas. Educación, actividad, ingreso del hogar, licencia y vehículos pueden afectar actividades y opciones de transporte. En el futuro, una población enriquecida podría apoyar la evaluación de escenarios de transporte y planificación urbana. Esas aplicaciones no forman parte de esta auditoría.
 
-## Estructura del repositorio
+## Fuentes y cobertura verificada
 
-- `data/`: bases de datos utilizadas en el proyecto.
-- `notebooks/`: análisis, exploración y desarrollo de modelos.
-- `src/`: funciones y código reutilizable.
-- `docs/`: documentación adicional.
-- `results/`: resultados, gráficos y métricas obtenidas.
+| Fuente | Unidad y contenido comprobados |
+|---|---|
+| Población sintética | 721.364 personas; 236.549 hogares identificados desde personas; 256.016 filas de viviendas en `hogares_geo_v1.shp`. Cubre Concepción, Chiguayante, Penco, San Pedro de la Paz, Talcahuano y Hualpén. |
+| Censo 2017 | Microdatos de personas, hogares y viviendas con llaves compartidas. Enlace de 100% de los registros sintéticos en cada unidad; las variables adicionales todavía no se incorporan. |
+| CASEN 2017 | 216.439 personas y 70.948 hogares a nivel nacional; 21.532 personas y 7.177 hogares en Biobío. `yautcorh` es el target preliminar de ingreso autónomo corregido del hogar. |
+| EOD Gran Concepción 2015 | 26.328 personas y 8.303 hogares en hojas LAB/FDS. Se investigan licencia de conducir y número declarado de vehículos por hogar. Incluye diez comunas. |
 
----
+Los shapefiles sintéticos contienen puntos y el de viviendas contiene `ID_MANZENT`. La manzana y los puntos fueron **asignados por el modelo de síntesis**; no son el domicilio censal observado. La EOD dispone de polígonos de zonas propios, pero todavía no existe una concordancia censal–EOD validada. Comuna es el nivel territorial común comprobado para estudiar EOD. La ubicación no se considera predictor de ingreso CASEN.
 
-## Descripción
+## Arquitectura del proyecto
 
-El proyecto busca desarrollar un pipeline reproducible para enriquecer una población sintética georreferenciada del Gran Concepción con nuevos atributos socioeconómicos y de movilidad, utilizando integración de distintas fuentes de datos, técnicas de Machine Learning y métodos de validación estadística.
+1. **Población sintética base + Censo 2017:** recuperar por llaves educación, escolaridad, actividad y atributos de hogar/vivienda; validar la integración. Estas variables observadas no se imputan con ML.
+2. **CASEN 2017 ↔ Censo:** homologar predictores, modelar y validar predictivamente `yautcorh`; después imputar ingreso al **hogar** con una estrategia estocástica aún por diseñar y validar su distribución.
+3. **Ingreso CASEN/Censo 2017 ↔ EOD 2015:** comprobar definición y actualizar monetariamente los límites del tramo EOD antes de utilizar el ingreso imputado como predictor. La equivalencia aún no está demostrada.
+4. **EOD 2015 ↔ Censo:** homologar predictores, modelar y validar licencia y vehículos; después imputar licencia a **personas** y vehículos a **hogares**, y validar las distribuciones de la población resultante.
+5. **Producto:** población enriquecida y herramienta BI. La microsimulación completa es un uso futuro fuera del alcance actual.
 
-La población sintética base corresponde al trabajo desarrollado por Moreno (2021), construido a partir de información del Censo 2017 y georreferenciado a nivel de hogares e individuos.
+El [pipeline final con dependencias y las tres validaciones](docs/plan_trabajo.md#arquitectura-conceptual-final) está en el plan de trabajo. Los factores de expansión se usan hoy para cifras descriptivas ponderadas; su eventual uso como `sample_weight` en entrenamiento queda por evaluar. No son predictores.
 
-El proyecto busca generar una base más completa que pueda ser utilizada posteriormente como input para modelos de actividades, movilidad y microsimulación.
+## Avance reproducible
 
----
+Ejecutar, desde el repositorio o desde `notebooks/`, en este orden:
 
-## Problema
+1. [Auditoría sintética y Censo](notebooks/01_auditoria_poblacion_sintetica.ipynb).
+2. [EDA CASEN](notebooks/02_eda_casen.ipynb).
+3. [EDA EOD](notebooks/03_eda_eod.ipynb).
 
-La población sintética disponible permite representar hogares e individuos georreferenciados del Gran Concepción, pero contiene un conjunto limitado de atributos.
+Los cuadernos leen exclusivamente `data/` y regeneran las tablas CSV y figuras PNG en `results/tables/eda/` y `results/figures/eda/`. Si faltan archivos grandes tras clonar, seguir [data/README.md](data/README.md) para reconstruirlos. Las dependencias de Python están en `requirements.txt`.
 
-Para aplicaciones posteriores de microsimulación de actividades y transporte se requieren características adicionales de los agentes, como:
+Para resultados y límites: [hallazgos del avance](docs/hallazgos_avance.md). Para definiciones y compatibilidad: [matriz de homologación](docs/homologacion_variables.md). El [plan de trabajo](docs/plan_trabajo.md) distingue las etapas pendientes.
 
-- nivel educacional;
-- situación laboral;
-- ingreso del hogar;
-- posesión y cantidad de vehículos;
-- licencia de conducir;
-- variables asociadas a movilidad.
-
-Parte de estas variables se encuentra disponible directamente en fuentes como el Censo, mientras que otras deben ser estimadas mediante integración de fuentes externas y modelos estadísticos o de Machine Learning.
-
----
-
-## Pregunta de investigación
-
-**¿Cómo enriquecer una población sintética georreferenciada del Gran Concepción con atributos socioeconómicos y de movilidad no disponibles directamente en el Censo, mediante integración de fuentes y modelos de Machine Learning, preservando su coherencia estadística y espacial para su posterior uso en microsimulación de actividades?**
-
----
-
-## Solución propuesta
-
-Desarrollar un pipeline de datos que permita:
-
-1. Procesar y homologar información proveniente de distintas fuentes.
-2. Recuperar desde el Censo variables disponibles que actualmente no forman parte de la población sintética.
-3. Entrenar y comparar modelos de Machine Learning para estimar atributos no observados directamente.
-4. Incorporar las predicciones a hogares e individuos sintéticos.
-5. Evaluar y calibrar la coherencia estadística de la población enriquecida.
-6. Generar una herramienta interactiva para visualizar, validar y explorar los resultados.
-
----
-
-## Fuentes de datos
-
-Inicialmente se consideran:
-
-- **Censo 2017:** características demográficas, educacionales, laborales, de hogares y viviendas.
-- **CASEN 2017:** información socioeconómica, especialmente ingreso de los hogares.
-- **Encuesta Origen-Destino Gran Concepción 2015:** variables de movilidad, vehículos y otras características relacionadas con los desplazamientos.
-- **Población sintética georreferenciada:** desarrollada por Moreno (2021).
-- **Información GIS / OpenStreetMap:** potencialmente utilizada para la representación espacial y etapas posteriores de movilidad.
-
-Las fuentes definitivas y las variables utilizadas serán documentadas durante el desarrollo.
-
----
-
-## Arquitectura preliminar
-
-La arquitectura propuesta integra distintas fuentes de información con la
-población sintética existente, incorporando posteriormente modelos de
-Machine Learning, calibración y validación.
-
-```text
-                 FUENTES
- ┌────────────┬────────────┬────────────┬──────────────┐
- │ Censo 2017 │ CASEN 2017 │  EOD 2015  │  GIS / OSM   │
- └─────┬──────┴─────┬──────┴─────┬──────┴──────┬───────┘
-       │            │            │             │
-       └────────────┴──── ETL / HOMOLOGACIÓN ──┘
-                             │
-                             ▼
-                    Población sintética
-                      Moreno (2021)
-                             │
-                  ┌──────────▼──────────┐
-                  │ Enriquecimiento     │
-                  │ directo desde Censo │
-                  └──────────┬──────────┘
-                             │
-                  ┌──────────▼──────────┐
-                  │ Modelos ML          │
-                  │                     │
-                  │ • ingreso           │
-                  │ • vehículos         │
-                  │ • licencia          │
-                  │ • movilidad         │
-                  └──────────┬──────────┘
-                             │
-                  ┌──────────▼──────────┐
-                  │ Calibración         │
-                  │ poblacional         │
-                  └──────────┬──────────┘
-                             │
-                  ┌──────────▼──────────┐
-                  │ Validación          │
-                  │ estadística / GIS   │
-                  └──────────┬──────────┘
-                             │
-                  ┌──────────▼──────────┐
-                  │ Población sintética │
-                  │ enriquecida v2      │
-                  └──────────┬──────────┘
-                             │
-                             ▼
-                ┌────────────┴────────────┐
-                │                         │
-                ▼                         ▼
-        ┌───────────────┐        ┌─────────────────┐
-        │ Visualización │        │ Extensión       │
-        │ / Aplicación  │        │ movilidad       │
-        └───────────────┘        │                 │
-                                 │ • realiza viaje │
-                                 │ • propósito     │
-                                 │ • destino       │
-                                 └─────────────────┘
-
-```
-
-## Plan de trabajo
-
-El desarrollo del proyecto se organiza en distintas etapas, desde la
-auditoría y preparación de los datos hasta el entrenamiento de modelos,
-validación y desarrollo del prototipo final.
-
-El plan de trabajo detallado se encuentra en:
-
-[`docs/plan_trabajo.md`](docs/plan_trabajo.md)
+**Pregunta preliminar:** ¿Cómo enriquecer esta población sintética mediante integración directa con Censo 2017 e imputación de ingreso, licencia y vehículos a partir de CASEN 2017 y EOD 2015 homologadas, comprobando la calidad de los enlaces, la generalización predictiva y la coherencia distribucional para su posterior uso en microsimulación?
