@@ -2,11 +2,19 @@
 
 Esta matriz separa el **enlace directo** Censo–población sintética de la **comparación conceptual** entre encuestas y Censo. Se construyó revisando los esquemas, registros y diccionarios locales; no constituye una selección final de predictores. Las tablas reproducibles están en `results/tables/eda/` y los cálculos en los tres notebooks `notebooks/01–03`.
 
+> **Actualización 22/11/2026.** La selección de predictores por modelo, con su estado de verificación (V/H/C/D), está en [especificacion_modelos.md](especificacion_modelos.md). La revisión de diccionarios de esa fecha agregó cuatro precisiones a esta matriz:
+> 1. 393 de las 236.549 unidades hogar son viviendas colectivas (`TIPO_OPERATIVO=8`).
+> 2. CASEN tiene `tipohogar`, con una tipología distinta de `TIPO_HOGAR`.
+> 3. La EOD sí tiene `ActividadEconomica` y `OcupacionPrincipal`, aunque con categorías gruesas; su nivel «técnico-profesional» es ambiguo.
+> 4. Las submuestras EOD LAB y FDS son disjuntas y cada una expande a la población completa.
+>
+> Las filas afectadas están marcadas con «(22/11)».
+
 ## A. Censo 2017 ↔ población sintética: incorporación directa posible
 
 La población sintética comparte llaves con los microdatos censales. El enlace comprobado fue **721.364/721.364 personas, 236.549/236.549 hogares y 256.016/256.016 viviendas (100% en cada unidad)**, sin duplicados en las llaves censales seleccionadas. `PARENTESCO=P07`, `SEXO=P08` y `EDAD=P09` en las 721.364 personas. La llave de persona es `ID_ZONA_LO/ID_ZONA_LOC + NVIV + NHOGAR + PERSONAN`; hogar usa los tres primeros componentes; vivienda usa zona y `NVIV`. `INDICES` no es llave censal.
 
-El archivo `hogares_geo_v1.shp` representa **viviendas**, no hogares: no contiene `NHOGAR` y 25.225 de sus 256.016 filas tienen `CANT_HOG=0` en Censo. Los hogares se identifican en el archivo de personas. Los códigos `98`, `99` y equivalentes requieren revisión por variable; “recuperable” expresa vínculo de registro, no que toda respuesta sea válida.
+El archivo `hogares_geo_v1.shp` representa **viviendas**, no hogares: no contiene `NHOGAR` y 25.225 de sus 256.016 filas tienen `CANT_HOG=0` en Censo. Los hogares se identifican en el archivo de personas. (22/11) De las 236.549 unidades hogar, **236.156 son hogares particulares** (`TIPO_OPERATIVO=1`) y **393 son viviendas colectivas** (`TIPO_OPERATIVO=8`, «no es hogar»), con 9.480 personas `P07=17`. Los modelos de hogar se aplicarán solo a hogares particulares. Los códigos `98`, `99` y equivalentes requieren revisión por variable; “recuperable” expresa vínculo de registro, no que toda respuesta sea válida.
 
 | Variable Censo | Nivel persona/hogar | Disponible actualmente en población sintética | Recuperable | Potencial utilidad | Observaciones |
 |---|---|---|---|---|---|
@@ -71,7 +79,7 @@ CASEN contiene 216.439 personas y 70.948 hogares (`folio`); en Biobío, 21.532 p
 | Tipo vivienda | `v1` | `P01` | Vivienda/hogar | Casa aislada/pareada, depto con/sin ascensor, otros | Casa, departamento, otros | Agregar a casa/depto/otro | Parcial | predictor candidato | Categorías residuales y hogares compartidos |
 | Dormitorios | `v27a` | `P04` | Vivienda | Número de dormitorios | Número de dormitorios con especiales | Comparar definición de pieza y no aplica | Parcial | predictor candidato | Código CASEN verificado en hoja V del libro |
 | Material muros/piso | `v2`, `v4` | `P03A`, `P03C` | Vivienda | Códigos propios CASEN | Códigos propios Censo | Mapa de materiales comunes, no por número | Parcial | predictor candidato | Revisar categorías y missing |
-| Tipo/composición de hogar | `pco1` y miembros por `folio` | `TIPO_HOGAR`/`P07` | Hogar/personas | Relación con jefatura | Tipo censal / parentesco | Derivar composición con mismo universo | Parcial | predictor candidato | Validar hogares múltiples en una vivienda |
+| Tipo/composición de hogar | `pco1` y miembros por `folio`; `tipohogar` | `TIPO_HOGAR`/`P07` | Hogar/personas | Relación con jefatura; `tipohogar`: unipersonal, nuclear mono/biparental, extenso mono/biparental, censal | Tipo censal (unipersonal, nuclear monoparental, biparental sin/con hijos, compuesto, extenso, sin núcleo) / parentesco | Derivar composición desde parentesco con mismo universo; **no** cruzar `tipohogar` con `TIPO_HOGAR` (22/11) | Parcial | predictor candidato | Validar hogares múltiples en una vivienda |
 | Tenencia vivienda | `v13` | Ausente en microdato censal revisado | Hogar | Propia/arriendo/otros | No existe | Ninguna validada | No | no utilizable | No confundir con ocupación `P02` |
 | Componentes/derivados del ingreso | `yauth`, `ysubh`, `yaimh`, `yaimcorh`, deciles | Ausentes | Hogar | Montos y tramos derivados | No existe | Excluir de X para `yautcorh` | No | no utilizable | Contaminación del target y ausencia en Censo |
 | Región y expansión | `region`, `expr` | `REGION`; factor ausente | Persona/hogar | Código territorial; peso | Código territorial | `expr` se usa hoy en descriptivos; `sample_weight` futuro por evaluar | No como X | no utilizable | Ubicación excluida del modelo de ingreso; el peso no es feature |
@@ -89,11 +97,11 @@ Las hojas LAB/FDS reúnen 26.328 personas y 8.303 hogares distintos. `TenenciaLi
 | Sexo | `Sexo` | `P08` | Persona | 1 masculino, 2 femenino | 1 hombre, 2 mujer | Normalizar etiquetas | Sí | predictor candidato | Misma partición observada |
 | Edad | `Edad` | `P09` | Persona | Años | Años; 100 y más top coded | Revisar topes y universo de licencia | Sí, condicionado | predictor candidato | Edad de elegibilidad por definir |
 | Parentesco/jefatura | `Parentesco` | `P07` | Persona | 1 jefe, 2 pareja, 3 hijo, 4+ otros | 1 jefe, 2 cónyuge, 3–4 pareja, 5–6 hijos, etc. | Recodificación por grupos | Parcial | predictor candidato | Códigos diferentes; agrupación pierde detalle |
-| Nivel y curso | `EscolaridadNivel`, `EscolaridadCurso` | `P15`, `P14` | Persona | 1–8 nivel EOD, curso | 1–14 nivel, 0–8 curso, especiales | Tabla conceptual de niveles | Parcial | predictor candidato | No equivalencia numérica directa |
+| Nivel y curso | `EscolaridadNivel`, `EscolaridadCurso` | `P15`, `P14` | Persona | 1–8 nivel EOD, curso | 1–14 nivel, 0–8 curso, especiales | Tabla conceptual de niveles | Parcial | predictor candidato | No equivalencia numérica directa. (22/11) EOD «4. Técnico-profesional» no distingue media TP de técnico superior: se propone un grupo «técnica» (`P15` 8, 10, 11) |
 | Años de escolaridad | No hay campo directo verificado; `EscolaridadNivel` + `EscolaridadCurso` | `ESCOLARIDAD` | Persona | Nivel y curso, no años directos | Años numéricos observados | Solo derivar años si tabla de equivalencia y universo son defendibles | No comprobada | predictor candidato | Condicionado a una derivación validada; no suponer que curso equivale a años totales |
-| Trabajo | `ActividadTrabaja` | `P17` | Persona | 0 No, 1 Sí | 1–3 trabajo/empleo; otros estados | Comparar referencia temporal y definir trabajo | Parcial | predictor candidato | EOD incluye otros indicadores de actividad |
+| Trabajo | `ActividadTrabaja` | `P17` | Persona | 0 No, 1 Sí | 1–3 trabajo/empleo; otros estados | Comparar referencia temporal y definir trabajo | Parcial | predictor candidato | (22/11) EOD tiene siete indicadores binarios no excluyentes (`ActividadTrabaja`, `Cesante`, `BuscaTrabajo1Vez`, `Estudia`, `DuenaCasa`, `Jubilado`, `Otro`). `P17` admite una respuesta: se propone una regla de precedencia en el orden de `P17` |
 | Estudio | `ActividadEstudia` | `P13`/`P17` | Persona | Indicador EOD de estudio | Asistencia y situación de semana anterior | Alinear universo y período | Parcial | predictor candidato | No equiparar estudiar con inactividad laboral |
-| Rama de actividad | No se verificó equivalente en persona EOD | `P18` | Persona ocupada | No comprobada | Rama censal | Ninguna validada | No comprobada | no utilizable | Útil como atributo censal aunque no entre a EOD |
+| Rama de actividad | (22/11) `ActividadEconomica` (8 grupos: industria, comercio, salud, educación, servicios, habitacional, sector público, otro); `OcupacionPrincipal` (9 categorías de ocupación) | `P18` | Persona ocupada | Grupos gruesos EOD | Rama censal A–U | Correspondencia aproximada con secciones CIIU, no validada | Parcial, gruesa | no prioritaria | Útil como atributo censal aunque no entre a EOD |
 | Tamaño familiar | `TamanoFamiliar` | Conteo por `NHOGAR` | Hogar | Entero | Derivado de personas | Igualar universo de integrantes | Parcial | predictor candidato | Revisar personas en viviendas colectivas |
 | Tipo vivienda | `TipoVivienda` | `P01` | Vivienda/hogar | 1 casa, 2 casa condominio, 3 depto, 4 otro | 1 casa, 2 depto, 3–10 otros | Agregar a casa/depto/otro | Parcial | predictor candidato | Casa en condominio sigue siendo casa |
 | Dormitorios/materialidad | No se verificaron campos equivalentes en hogar EOD | `P04`, `P03A`–`P03C` | Vivienda | No comprobada | Número/materiales | Ninguna validada | No comprobada | no utilizable | Incorporables desde Censo para microsimulación |
@@ -102,7 +110,7 @@ Las hojas LAB/FDS reúnen 26.328 personas y 8.303 hogares distintos. `TenenciaLi
 | Zona EOD | `Zona_Hogar` | `ID_ZONA_LOC` | Hogar | 289 códigos observados; polígonos `ZONA` | 231 zonas censales sintéticas | Concordancia/intersección documentada | No comprobada | no utilizable | Códigos distintos y años 2015/2017 |
 | Distrito/manzana | No se verificó equivalente en tablas EOD de hogar/persona | `DC`/`ID_MANZENT` asignada | Hogar | Sin llave comparable | Distrito censal; manzana sintética | No procede hoy | No | no utilizable | No asumir precisión de manzana EOD |
 | Ingreso familiar EOD | `TramoIngresoHogar` | Ausente; futuro `yautcorh` imputado | Hogar | 1 bajo, 2 medio, 3 alto; 9 sin etiqueta verificada | No existe | Homologar concepto, año y umbrales antes de recodificar | Condicional | predictor candidato | Candidato para licencia/vehículos; EOD solo conserva tramo neto mensual |
-| Factores | `FEH*FCHTH`, `FEP*FCTH*FCSE` | Ausentes | Hogar/persona | Pesos positivos | No existe | Usar hoy en descriptivos según unidad; `sample_weight` futuro por evaluar | No como X | no utilizable | Los factores no son features |
+| Factores | `FEH*FCHTH`, `FEP*FCTH*FCSE` | Ausentes | Hogar/persona | Pesos positivos | No existe | Usar hoy en descriptivos según unidad; `sample_weight` futuro por evaluar | No como X | no utilizable | Los factores no son features. (22/11) LAB (6.924 hogares) y FDS (1.379) son muestras disjuntas y cada una expande a la población completa (≈296.517 y ≈283.326 hogares). Para usar los factores como pesos de entrenamiento hay que reescalarlos por submuestra |
 
 ### Regla territorial y de validación futura
 

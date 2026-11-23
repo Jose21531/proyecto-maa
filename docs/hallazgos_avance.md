@@ -1,5 +1,10 @@
 # Hallazgos para presentación de avance
 
+> **Nota 22/11/2026.** Este documento es el registro de la presentación de avance y se conserva como tal. Desde entonces:
+> - Las observaciones docentes, el problema y el usuario están en [problema_y_alcance.md](problema_y_alcance.md); la especificación de modelos en [especificacion_modelos.md](especificacion_modelos.md).
+> - Los «236.549 hogares» incluyen 393 viviendas colectivas: los hogares particulares son 236.156.
+> - Las cifras EOD ponderadas de abajo combinan las submuestras LAB y FDS, cada una de las cuales expande a la población completa. Las **proporciones** siguen siendo interpretables como promedio de dos estimaciones del mismo universo; los **totales** expandidos no deben sumarse.
+
 **Estado:** auditoría descriptiva completada; sin modelado ni alteración de bases raw. Los tres notebooks regeneran las tablas de `results/tables/eda/` y figuras de `results/figures/eda/`. La matriz detallada está en [homologacion_variables.md](homologacion_variables.md).
 
 Las figuras `casen_ingreso_*` de la primera iteración (`ytoth`) se conservan y regeneran en una sección de archivo del notebook 02; las figuras `casen_yautcorh_*` son las vigentes para el avance.

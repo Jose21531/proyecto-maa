@@ -2,7 +2,25 @@
 
 ## Alcance y estado
 
-La auditoría descriptiva de población sintética, Censo 2017, CASEN 2017 y EOD Gran Concepción 2015 está cerrada para preparar la presentación. Los resultados están en [hallazgos_avance.md](hallazgos_avance.md) y [homologacion_variables.md](homologacion_variables.md). La integración, el modelado y la imputación descritos abajo son etapas futuras: aún no se modifican las bases originales ni se entrena un modelo.
+La auditoría descriptiva de población sintética, Censo 2017, CASEN 2017 y EOD Gran Concepción 2015 está cerrada. Los resultados están en [hallazgos_avance.md](hallazgos_avance.md) y [homologacion_variables.md](homologacion_variables.md). Después de la presentación de avance (22/11/2026) se incorporaron las observaciones docentes:
+
+- problema, usuario, producto, justificación de partir de Moreno (2021), capas de incertidumbre y procedencia de variables → [problema_y_alcance.md](problema_y_alcance.md);
+- modelos, predictores, métricas, split y CV por target → [especificacion_modelos.md](especificacion_modelos.md);
+- plan técnico de las FASES 2–5 → [sección final de este documento](#plan-técnico-detallado-fases-25).
+
+La integración, el modelado y la imputación son etapas **futuras**: aún no se crea una población ampliada ni se entrena un modelo.
+
+| Fase | Contenido | Estado al 22/11/2026 |
+|---|---|---|
+| 0 | Auditoría del repositorio y reproducibilidad | Hecha |
+| 1 | Feedback docente, problema/usuario, especificación de modelos | Hecha (documentación) |
+| 2 | Enriquecimiento directo Censo | Planificada |
+| 3 | Datasets de modelado | Planificada |
+| 4 | Soporte común y transferibilidad | Planificada |
+| 5 | Split, baselines y CV | Planificada |
+| 6–7 | Modelos candidatos y tuning (Optuna) | Pendiente |
+| 8–9 | Imputación y validación distribucional | Pendiente |
+| 10 | Producto versionado y BI | Pendiente |
 
 ## Arquitectura conceptual final
 
@@ -121,10 +139,112 @@ La validación distribucional complementa la predictiva: errores individuales ra
 
 ## 7. Población enriquecida y BI · producto; microsimulación · uso futuro
 
-- Versionar personas y hogares enriquecidos con metadatos y diccionario.
-- Construir una herramienta BI para explorar indicadores validados.
-- Entregar la población sintética enriquecida y la herramienta BI como productos del proyecto. La población podrá servir de insumo para microsimulación de actividades y movilidad en un trabajo posterior; construir dicha microsimulación queda fuera del alcance actual.
+- Versionar personas y hogares enriquecidos con metadatos de procedencia y diccionario.
+- Construir una herramienta BI como **interfaz** para explorar, validar y comunicar la población enriquecida.
+- El producto principal es la población sintética enriquecida; la BI es su interfaz. La población podrá servir de insumo para microsimulación de actividades y movilidad en un trabajo posterior. Construir dicha microsimulación queda fuera del alcance actual.
 
 ## Decisiones abiertas
 
-Reglas completas de corrección de `yautcorh` y concepto neto EOD; equivalencia temporal/IPC y cortes de tramo; transformación log y tratamiento de ceros; universo de licencia; categorías finales de vehículos; Macro-F1 como objetivo propuesto a validar con docentes; factores de expansión solo en análisis/validación o también como `sample_weight`; predictores definitivos y recodificación laboral; diseño estocástico del ingreso; uso de ubicación EOD por comuna o zona; estrategia de calibración. Se mantienen sin cambio los targets, niveles y métricas preliminares ya documentados.
+Reglas completas de corrección de `yautcorh` y concepto neto EOD; equivalencia temporal/IPC y cortes de tramo; transformación log y tratamiento de ceros; universo de licencia (edad y definición «cualquier licencia» vs «habilita automóvil»); categorías finales de vehículos; Macro-F1 como objetivo propuesto a validar con docentes; factores de expansión solo en análisis/validación o también como `sample_weight` (incluido el reescalado LAB/FDS de la EOD); predictores definitivos y recodificación laboral; universo CASEN Biobío completo vs urbano; entrenamiento EOD con 10 vs 6 comunas; diseño estocástico del ingreso; uso de ubicación EOD por comuna o zona; estrategia de calibración; discriminador real vs imputado. El detalle de cómo se cerrará cada una está en [especificacion_modelos.md §6](especificacion_modelos.md#6-decisiones-abiertas-vinculadas-a-esta-especificación).
+
+---
+
+## Plan técnico detallado FASES 2–5
+
+Redactado el 22/11/2026, después de la auditoría del repositorio. Ninguna de estas fases está implementada.
+
+### Hallazgos de la auditoría que condicionan el plan
+
+| Hallazgo | Evidencia | Consecuencia |
+|---|---|---|
+| Las 236.549 «unidades hogar» incluyen 393 viviendas colectivas (`TIPO_OPERATIVO=8`, 9.480 personas `P07=17`) | Cruce población sintética × hogares Censo | Los modelos de hogar se aplican a 236.156 hogares particulares; las unidades colectivas se marcan |
+| La EOD tiene dos muestras disjuntas de hogares (LAB 6.924; FDS 1.379), y cada una expande a la población completa | Folios sin intersección; suma `FEH*FCHTH` ≈ 296.517 (LAB) y 283.326 (FDS) | Las proporciones agregadas del EDA promedian dos estimaciones del mismo universo. Para `sample_weight` hay que reescalar cada submuestra |
+| `requirements.txt` fija versiones (numpy 1.24, pandas 2.0) sin ruedas para Python 3.14, y `fiona` no compila en Windows/3.14 sin GDAL | Instalación fallida en `.venv` | Código nuevo lee shapefiles con `pyogrio`. Actualizar requisitos y declarar la versión de Python |
+| Los notebooks 01–03 se ejecutan sin errores con pandas 3 / numpy 2 (con lector `pyogrio`) | Re-ejecución del 22/11/2026: CSV idénticos salvo ruido de punto flotante y cuantiles ponderados interpolados (< 0,1%) | Las cifras documentadas siguen siendo válidas. No se reescriben los resultados EDA |
+| Copia local `CASEN/` en la raíz, sin seguimiento (572 MB) | `git status` | Excluida de Git; no forma parte del pipeline |
+
+### FASE 2 — Enriquecimiento directo Censo
+
+**2.0 Entorno.** Declarar la versión de Python. Actualizar `requirements.txt` agregando `pyogrio`, `pyarrow`, `scikit-learn`, `xgboost`, `optuna` y `pytest`, y reemplazando `fiona`. Verificar que los notebooks 01–03 sigan ejecutando.
+
+**2.1 Estructura de código** (funciones reutilizables, notebooks solo para reporte):
+
+| Archivo | Responsabilidad |
+|---|---|
+| `src/maa/config.py` | Rutas, semilla, comunas objetivo, códigos especiales por variable |
+| `src/maa/io_fuentes.py` | Lectores: sintética (`pyogrio`, sin geometría cuando no se necesite), Censo por bloques filtrando `ID_ZONA_LOC` de las 231 zonas, CASEN (`read_stata` con columnas seleccionadas), EOD por hoja |
+| `src/maa/homologacion.py` | Reglas de recodificación como diccionarios con referencia al diccionario oficial; una función por concepto común, aplicable a encuesta y a Censo |
+| `src/maa/censo.py` | Joins persona/hogar/vivienda y variables derivadas |
+| `src/maa/calidad.py` | Validadores reutilizables: filas, unicidad de llave, cobertura, cardinalidad, tabla de códigos especiales |
+| `scripts/enriquecer_censo.py` | Ejecuta la FASE 2 de punta a punta |
+| `tests/` | Pruebas `pytest` de reglas de recodificación y joins sobre datos mínimos |
+
+**2.2 Variables a incorporar** (todas `censal_enlazada` o `derivada`):
+
+- Persona: `P15`, `P15A`, `ESCOLARIDAD`, `P17`, `P18` (solo universo aplicable), `P13` (opcional), `P14` (curso, para depurar nivel).
+- Hogar: `TIPO_HOGAR`, `TIPO_OPERATIVO`; derivadas `tamano_hogar` (excluye `P07=16`), conteos por edad, n° de ocupados, atributos de jefatura, `comuna`.
+- Vivienda: `P01`, `P02`, `P03A`, `P03B`, `P03C`, `P04`, `CANT_HOG`, `CANT_PER`; `P05` no se prioriza.
+- Se conservan los códigos originales y se agregan columnas recodificadas (`*_grp`) e indicadores `*_na` (no aplica) y `*_miss` (missing).
+
+**2.3 Validación de integración** (después de cada join, registrada en tabla):
+
+| Control | Criterio esperado |
+|---|---|
+| Filas | Personas 721.364; hogares 236.549 (236.156 particulares + 393 colectivos); viviendas 256.016 |
+| Unicidad de llave | 0 duplicados por unidad |
+| Cobertura | 100% de registros sintéticos con fila censal |
+| Cardinalidad | persona→hogar m:1; hogar→vivienda m:1; personas por hogar = tamaño derivado |
+| Coherencia | `P07/P08/P09` = `PARENTESCO/SEXO/EDAD`; una sola jefatura por hogar particular; 25.225 viviendas sin hogar quedan marcadas |
+| Códigos especiales | Conteo por variable de 98/99 (0/11 en `P01`) y del universo no aplica esperado |
+
+**2.4 Salidas.** `data/processed/poblacion_ampliada/{personas,hogares,viviendas}.parquet`, `data/metadata/procedencia_variables.csv`, `results/tables/calidad/censo_integracion.csv` y un reporte breve `docs/reporte_calidad_censo.md`. **Versionado:** pendiente de decisión del equipo (§ Decisiones de versionado). Por defecto, `data/processed/` se regenera con el script y queda fuera de Git.
+
+### FASE 3 — Datasets de modelado
+
+Tres tablas separadas, construidas con **las mismas funciones de homologación** que se aplican a la población Censo (`censo_features_hogar`, `censo_features_persona`) para garantizar codificación idéntica entre entrenamiento y aplicación.
+
+| Dataset | Unidad / llave | Contenido |
+|---|---|---|
+| `casen_ingreso.parquet` | Hogar / `folio` | `yautcorh`; `expr`, `varstrat`, `varunit`, `area` (solo para pesos, diseño o filtros); predictores `x_*`; flags de missing; códigos originales para auditoría |
+| `eod_licencia.parquet` | Persona / `Folio`+`ordenpersona` | Código original de licencia y target binario base; `FEP*FCTH*FCSE`; `muestra` LAB/FDS; peso reescalado; `Folio` como grupo; predictores `x_*` |
+| `eod_vehiculos.parquet` | Hogar / `Folio` | `NumeroVehiculos` original y clase 0/1/2+; `FEH*FCHTH`; `muestra`; peso reescalado; predictores `x_*` |
+
+Controles: una fila por unidad; ninguna columna de peso o diseño entre las `x_*` (aserción automática); conjuntos de categorías iguales entre encuesta y Censo para cada predictor; universo explícito (edad ≥15 donde corresponda).
+
+### FASE 4 — Soporte común y transferibilidad
+
+Pregunta única: **¿el modelo se aplicará sobre perfiles que observó durante el entrenamiento?**
+
+| Comparación | Entrenamiento (ponderado) | Aplicación |
+|---|---|---|
+| Ingreso | CASEN Biobío y, por separado, Biobío urbano | 236.156 hogares particulares de la población |
+| Licencia / vehículos | EOD 6 comunas y EOD 10 comunas | Personas / hogares de la población en las 6 comunas |
+
+Diagnósticos, por predictor homologado:
+
+1. Categorías presentes en aplicación y ausentes o raras (< 30 casos) en entrenamiento, con n° de unidades afectadas.
+2. Rango numérico: proporción de la aplicación fuera del intervalo [p0,5; p99,5] de entrenamiento.
+3. Diferencia de distribución: distancia de variación total (categóricas) y diferencia estandarizada de medias (numéricas).
+4. Diagnóstico multivariado acotado: clasificador encuesta vs Censo con los mismos predictores. La distribución de su probabilidad identifica perfiles de baja superposición; si el AUC es alto, hay extrapolación.
+
+Salidas: `results/tables/soporte/*.csv` y `docs/riesgos_transferencia.md` (tabla de riesgos con variable, evidencia, magnitud y acción: mantener, agrupar o descartar).
+
+### FASE 5 — Split, baselines y CV
+
+1. Crear y **guardar** los splits 80/20 (`data/processed/splits/<target>_test_ids.csv`) con la estrategia de [especificacion_modelos.md](especificacion_modelos.md). No volver a leer el test hasta el modelo final.
+2. Arnés común de evaluación (`src/maa/evaluacion.py`): `cross_validate` con `return_train_score=True`, métricas por target, semillas fijas y registro de tiempos.
+3. Experimentos mínimos por target (hiperparámetros por defecto, sin Optuna):
+
+| Target | Experimentos |
+|---|---|
+| Ingreso | Dummy (media, mediana); Ridge en escala original vs `log1p`; RandomForest; XGBoost; con y sin `sample_weight=expr` |
+| Licencia (M0, sin ingreso) | Dummy; Logística; RandomForest; XGBoost; CV agrupada por `Folio` vs no agrupada (una vez, para medir optimismo); con y sin peso reescalado |
+| Vehículos 0/1/2+ (M0) | Dummy; Logística multinomial; RandomForest; XGBoost; con y sin pesos por clase |
+
+4. Tablas `results/tables/modelos/<target>_cv.csv` con: modelo, variante, métrica principal en train, media y desviación en CV, métricas secundarias y tiempo de ajuste. Se informa explícitamente si un modelo no supera al baseline.
+5. Detención para revisión antes de FASE 6–7.
+
+### Decisiones de versionado pendientes
+
+- Si `data/processed/` (población ampliada en parquet, decenas de MB estimados) se versiona en Git o se regenera desde el script.
+- Si la copia local `CASEN/` de la raíz se elimina. Sus `.dta` son idénticos por SHA-256 a `data/Casen/`; los libros de códigos difieren en bytes. Ya está excluida de Git.

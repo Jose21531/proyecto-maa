@@ -70,3 +70,32 @@
 
 ### Pendientes
 - Construir la presentación de avance; después, validar con docentes Macro-F1, la estrategia estocástica y las prioridades de validación distribucional.
+
+---
+
+## 22/11/2026
+
+### Avances
+- **FASE 0, auditoría del repositorio.** La copia de trabajo estaba 6 commits atrás de `origin/main`; se actualizó por *fast-forward* a `cac8d47`. Se reconstruyeron los archivos grandes con `data/restore_large_files.py` y se re-ejecutaron los notebooks 01–03 en un entorno nuevo (Python 3.14, pandas 3, numpy 2, lectura de shapefiles con `pyogrio`): sin errores, tablas iguales salvo ruido numérico. No se modificaron resultados EDA ni datos raw.
+- Nuevos hallazgos verificados:
+  - 393 de las 236.549 unidades hogar son viviendas colectivas (`TIPO_OPERATIVO=8`, 9.480 personas `P07=17`).
+  - La población de Moreno contiene el 99,94% de las personas censadas en sus 231 zonas urbanas.
+  - EOD LAB (6.924 hogares) y FDS (1.379) son muestras disjuntas que expanden cada una a la población completa.
+  - CASEN `tipohogar` no equivale a `TIPO_HOGAR`.
+  - La EOD tiene siete indicadores de actividad no excluyentes y un nivel «técnico-profesional» ambiguo.
+  - La licencia EOD distingue clases (B = 5.874; motos C = 47).
+- **FASE 1, observaciones de la presentación de avance.** Se creó `docs/problema_y_alcance.md`: problema, usuarios, producto, BI como interfaz, justificación de Moreno, capas de incertidumbre y procedencia de variables. Se creó `docs/especificacion_modelos.md`, con fichas por target y predictores con estado V/H/C/D. Se agregó al plan de trabajo un plan técnico de FASES 2–5 y se actualizaron README y la matriz de homologación.
+
+### Decisiones
+- Los atributos individuales de la población son registros censales observados; solo la localización intra-zona es sintética. Los modelos no usarán esa localización como predictor.
+- Clases de procedencia: `censal_base`, `sintetica_asignada`, `censal_enlazada`, `derivada`, `imputada_ml`.
+- Propuesta (a confirmar en FASE 2): aplicar los modelos de hogar solo a hogares particulares.
+- Modelos candidatos acotados a los del curso: Dummy, Ridge/Logística, RandomForest, XGBoost. Optuna solo después de los baselines.
+- Licencia y vehículos se evaluarán siempre con y sin ingreso homologado (M0/M1).
+- La copia local `CASEN/` de la raíz queda excluida de Git.
+
+### Pendientes
+- Revisión del equipo de FASE 0–1 antes de implementar FASE 2.
+- Decidir versionado de `data/processed/` y eliminación de la copia `CASEN/`.
+- Actualizar `requirements.txt` y la versión de Python (inicio de FASE 2).
+- Consultas docentes vigentes: Macro-F1, estrategia estocástica del ingreso y validaciones distribucionales prioritarias.
