@@ -22,3 +22,9 @@ data/Censo/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2
 data/Censo/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv.gz
 data/Censo/csv-viviendas-censo-2017/microdato_censo2017-viviendas/Microdato_Censo2017-Viviendas.csv
 data/Synthetic Population*/personas_geo_v1.dbf
+
+# Copia local de CASEN fuera de data/ (los .dta son idénticos a data/Casen/); no forma parte del pipeline.
+/CASEN/
+
+# Datos derivados regenerables con scripts/construir_datasets.py (decisión de versionado pendiente).
+data/processed/
