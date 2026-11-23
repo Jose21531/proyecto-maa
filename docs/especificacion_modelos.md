@@ -37,7 +37,7 @@ Fuentes normativas consultadas: libro de códigos CASEN 2017 (`data/Casen/Libro_
 |---|---|
 | Target | `yautcorh`: ingreso autónomo del hogar corregido (hoja «Ing Cepal»), continuo ≥ 0, mensual en pesos 2017. 248 ceros en 7.177 hogares de Biobío (2,59% ponderado) |
 | Unidad | Hogar: una fila por `folio` |
-| Fuente entrenamiento | CASEN 2017, región del Biobío (`region=8`, codificación de 16 regiones, sin Ñuble). Universo candidato principal: hogares de Biobío; alternativa a comparar en FASE 4: solo `area=1` (urbano), coherente con las 231 zonas urbanas de la población |
+| Fuente entrenamiento | CASEN 2017, región del Biobío (`region=8`, codificación de 16 regiones, sin Ñuble), **solo `area=1` (urbano): 5.891 hogares**. Decisión del equipo del 22/11/2026, tras el diagnóstico de soporte ([diagnostico_premodelado.md](diagnostico_premodelado.md) #5) |
 | Población aplicación | 236.156 hogares particulares de la población sintética (`TIPO_OPERATIVO=1`); se excluyen las 393 unidades colectivas |
 | Predictores candidatos | Tabla 1.1 |
 | Predictores descartados | Tabla 1.2 |
@@ -62,7 +62,7 @@ Atributos de jefatura: persona con `pco1=1` (CASEN) y `P07=1` (Censo). Agregados
 | Sexo jefatura | Hogar (jefatura) | `sexo` | `P08` | 1 hombre, 2 mujer en ambas | Todos | **V** | Misma codificación |
 | Edad jefatura | Hogar (jefatura) | `edad` | `P09` | Años; tope 100 en ambas | Todos | **V** | Censo codifica 100 y más en el extremo |
 | Años de escolaridad jefatura | Hogar (jefatura) | `esc` (0–22, edad ≥15) | `ESCOLARIDAD` | Años; códigos especiales Censo → missing | ≥15 años | **V** | Verificar rango y códigos de `ESCOLARIDAD` en FASE 2 |
-| Nivel educacional jefatura | Hogar (jefatura) | `educc` (0–6, 99) | `P15` + `P15A` | 7 grupos: sin educación formal / básica inc. / básica comp. / media inc. / media comp. / superior inc. / superior comp. | ≥15 | **H** | Ubicar `P15=1–4` (preescolar, especial) y sistema antiguo según la metodología de `educc`. Alta colinealidad con escolaridad: comparar usar una, la otra o ambas |
+| Nivel educacional jefatura | Hogar (jefatura) | `educc` (0–6, 99) | `P15` + `P15A` | 7 grupos: sin educación formal / básica inc. / básica comp. / media inc. / media comp. / superior inc. / superior comp. | ≥15 | **V** | (22/11) Verificado: `educc` = `e6a` + `e6b`; la misma regla se reproduce con `P15` + `P15A` (preescolar y especial = sin educación formal; postgrado = superior completa). Alta colinealidad con escolaridad: comparar usar una, la otra o ambas |
 | Condición de actividad jefatura | Hogar (jefatura) | `activ` (1 ocupado, 2 desocupado, 3 inactivo) | `P17` | Ocupado = `P17` 1–3; desocupado = 4; inactivo = 5–8 | ≥15 | **H** | `activ` usa criterios de medición de empleo de la encuesta; `P17` es una respuesta única sobre la semana anterior. Comparar distribuciones |
 | N° de ocupados del hogar | Hogar | conteo `activ=1` por `folio` | conteo `P17∈{1,2,3}` | Entero | Integrantes ≥15 | **H** | Hipótesis fuerte de poder predictivo (perceptores). Depende de la regla anterior |
 | Tamaño del hogar | Hogar | `numper` (excluye servicio doméstico puertas adentro) | conteo por llave de hogar excluyendo `P07=16` | Entero | Hogares particulares | **V** | Misma exclusión del servicio doméstico en ambas fuentes |
@@ -91,10 +91,10 @@ Atributos de jefatura: persona con `pco1=1` (CASEN) y `P07=1` (Censo). Agregados
 
 | Campo | Contenido |
 |---|---|
-| Target | Tenencia de licencia, binaria. Definición base: `TenenciaLicenciaConducir` 1–5 = Sí, 6 = No. Códigos observados: 1 profesional A = 732; 2 clase B = 5.874; 3 clase C motos = 47; 4 clases D/E = 42; 5 especial FF.AA. = 21; 6 No = 19.612. **Abierto:** «cualquier licencia» o «licencia que habilita a conducir automóvil». La diferencia afecta a ~110 personas |
+| Target | **Licencia que habilita a conducir automóvil** (decisión del equipo, 22/11/2026): `TenenciaLicenciaConducir` ∈ {1 profesional A, 2 clase B} = Sí; el resto = No. Códigos observados: 1 = 732; 2 = 5.874; 3 motos C = 47; 4 D/E = 42; 5 FF.AA. = 21; 6 No = 19.612. Frente a «cualquier licencia» la diferencia es de ~0,5 puntos |
 | Unidad | Persona |
 | Fuente entrenamiento | EOD 2015, hojas `PERS_LAB` (21.899) + `PERS_FDS` (4.429): 26.328 personas en 8.303 hogares de 10 comunas. LAB y FDS son **muestras disjuntas** de hogares |
-| Población aplicación | Personas de hogares particulares de la población sintética, en el universo de edad que se defina |
+| Población aplicación | Personas de **≥17 años** de hogares particulares de la población sintética (decisión del equipo; en Chile la clase B puede obtenerse desde los 17 con autorización). Menores de 17 → «No» por regla. Entrenamiento con las **10 comunas EOD** y comuna como predictor (21.067 personas ≥17) |
 | Predictores candidatos | Tabla 2.1 |
 | Predictores descartados | Tabla 2.2 |
 | Homologación requerida | Parentesco (7 ↔ 19 categorías), nivel educacional EOD (8) ↔ `P15+P15A`, indicadores binarios de actividad EOD ↔ `P17`, tipo de vivienda, tamaño del hogar, comuna nombre → código |
@@ -116,7 +116,7 @@ Atributos de jefatura: persona con `pco1=1` (CASEN) y `P07=1` (Censo). Agregados
 | Edad | Persona | `Edad` | `P09` | Años | Universo por definir | **V** | Diferencia de 2 años de referencia (cohortes) |
 | Sexo | Persona | `Sexo` (1 M, 2 F) | `P08` (1 H, 2 M) | Mismo código | Todos | **V** | — |
 | Parentesco | Persona | `Parentesco` (1–7) | `P07` (1–16) | Jefatura (1↔1) / cónyuge-pareja (2↔2–4) / hijo (3↔5–6) / otro familiar (4↔7–14) / no familiar y servicio doméstico (5–7↔15–16) | Hogares particulares | **H** | EOD «pensionista» se agrupa con no familiar |
-| Nivel educacional | Persona | `EscolaridadNivel` (1–8) | `P15` + `P15A` | Ninguno-preescolar-especial / básica / media C-H / técnica / universitaria incompleta / universitaria completa | ≥ edad escolar | **H** | EOD «4. Técnico-profesional» no distingue media técnico-profesional de técnico superior → se crea un grupo «técnica» (Censo `P15` 8, 10, 11). `EscolaridadTitulo` puede ayudar a separar completa/incompleta. **Ambigüedad documentada** |
+| Nivel educacional | Persona | `EscolaridadNivel` (1–8) | `P15` + `P15A` | Ninguno-preescolar-especial / básica / media (C-H y TP) / técnica superior / universitaria incompleta / universitaria completa | ≥ edad escolar | **H** | (22/11) EOD «4. Técnico-profesional» se interpreta como técnico superior: asignar la media TP del Censo (`P15` 8, 10) a «media» reduce la distancia EOD–Censo de 0,154 a 0,060 ([diagnostico_premodelado.md](diagnostico_premodelado.md) #2) |
 | Situación laboral | Persona | `ActividadTrabaja`, `ActividadCesante`, `ActividadBuscaTrabajo1Vez`, `ActividadEstudia`, `ActividadDuenaCasa`, `ActividadJubilado`, `ActividadOtro` (binarias) | `P17` | Ocupado (`P17` 1–3) / busca empleo (4) / estudia (5) / quehaceres (6) / jubilado (7) / otra (8). Precedencia EOD según el orden de `P17`: trabaja > cesante o busca > estudia > quehaceres > jubilado > otro | ≥15 | **H** | `P17` admite una sola respuesta y EOD admite varias: la regla de precedencia es una hipótesis a comparar empíricamente |
 | Tamaño del hogar | Hogar | `TamanoFamiliar` / conteo de personas por `Folio` | conteo por llave de hogar | Entero | Hogares particulares | **H** | Verificar que `TamanoFamiliar` coincida con el conteo de `PERS_*` |
 | Composición por edad | Hogar | conteos desde `Edad` | conteos desde `P09` | N° menores de 18, 18–64, ≥65 | Todos | **V** | — |
@@ -217,12 +217,12 @@ Flujo previsto: Censo → población ampliada → modelo CASEN → ingreso imput
 | Decisión | Cómo se cerrará |
 |---|---|
 | `log1p` para ingreso y tratamiento de ceros | Experimento en CV con métrica en pesos (FASE 5) |
-| Universo CASEN: Biobío completo vs urbano | Soporte común (FASE 4) + CV |
+| ~~Universo CASEN: Biobío completo vs urbano~~ | **Cerrada 22/11:** Biobío urbano |
 | `sample_weight` (CASEN `expr`; EOD reescalado LAB/FDS) | Experimento controlado (FASE 5) |
-| Definición del target de licencia y universo de edad | Distribución por código y edad; criterio de uso en microsimulación (conducir automóvil) |
+| ~~Definición del target de licencia y universo de edad~~ | **Cerrada 22/11:** habilita automóvil (A o B), ≥17 años |
 | 0/1/2+ y Macro-F1 para vehículos | Consulta docente + desempeño por clase |
 | Split agrupado por hogar en licencia | Comparación agrupado vs no agrupado (FASE 5) |
 | Regla de precedencia de actividad EOD y grupos educacionales | Comparación de distribuciones (FASE 4) |
-| Entrenar EOD con 10 o 6 comunas | Soporte común + CV |
+| ~~Entrenar EOD con 10 o 6 comunas~~ | **Cerrada 22/11:** 10 comunas con comuna como predictor |
 | Uso del ingreso imputado en EOD | §5 |
 | Predictores definitivos | Soporte común + ablación en CV; nunca sobre test |
