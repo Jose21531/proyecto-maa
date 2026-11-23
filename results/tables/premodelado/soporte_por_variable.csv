@@ -1,0 +1,85 @@
+target,entrenamiento,variable,tipo,tvd,smd,categorias_raras_en_train,pct_aplicacion_en_categorias_raras,pct_aplicacion_fuera_p0.5_p99.5_train,pct_na_train,pct_na_aplicacion
+ingreso,CASEN Biobío,x_sexo_jefe,cat,0.05216776946133972,,,0.0,,0.0,0.0
+ingreso,CASEN Biobío,x_educ_jefe,cat,0.10126843476142477,,NA,0.9104151493080845,,0.3204681621847569,0.9104151493080845
+ingreso,CASEN Biobío,x_activ_jefe,cat,0.01197690579398453,,NA,0.6792120462744965,,0.0,0.6792120462744965
+ingreso,CASEN Biobío,x_tipo_hogar,cat,0.041251265811880294,,,0.0,,0.0,0.0
+ingreso,CASEN Biobío,x_tipo_vivienda,cat,0.06807193318818605,,,0.0,,0.0,0.0
+ingreso,CASEN Biobío,x_muros,cat,0.1977383442807705,,NA,0.2926031944985518,,0.06966699177929497,0.2926031944985518
+ingreso,CASEN Biobío,x_piso,cat,0.024913603341959936,,NA,0.643642338115483,,0.0,0.643642338115483
+ingreso,CASEN Biobío,x_edad_jefe,num,,-0.0952338999461448,,,1.8314165212825422,0.0,0.0
+ingreso,CASEN Biobío,x_esc_jefe,num,,0.23168364651534132,,,0.622046443876082,0.3204681621847569,1.5498229983570182
+ingreso,CASEN Biobío,x_tamano_hogar,num,,0.011961289803742474,,,0.3569674283101001,0.0,0.0
+ingreso,CASEN Biobío,x_n_menores15,num,,0.012270581113168965,,,0.54963668083809,0.0,0.0
+ingreso,CASEN Biobío,x_n_15a64,num,,0.028797265745805233,,,0.2671962600992564,0.0,0.0
+ingreso,CASEN Biobío,x_n_65mas,num,,-0.04315489150245856,,,0.37263503785633223,0.0,0.0
+ingreso,CASEN Biobío,x_n_ocupados,num,,0.057319045182464196,,,0.3281729026575653,0.0,0.0
+ingreso,CASEN Biobío,x_dormitorios,num,,-0.2284713892610841,,,0.1913989058080252,0.08360039013515397,2.7536882399769644
+ingreso,CASEN Biobío urbano,x_sexo_jefe,cat,0.03609910089500165,,,0.0,,0.0,0.0
+ingreso,CASEN Biobío urbano,x_educ_jefe,cat,0.07549023184882504,,NA,0.9104151493080845,,0.3225258869461891,0.9104151493080845
+ingreso,CASEN Biobío urbano,x_activ_jefe,cat,0.015453647888083611,,NA,0.6792120462744965,,0.0,0.6792120462744965
+ingreso,CASEN Biobío urbano,x_tipo_hogar,cat,0.03568566820545764,,,0.0,,0.0,0.0
+ingreso,CASEN Biobío urbano,x_tipo_vivienda,cat,0.05213707446370841,,,0.0,,0.0,0.0
+ingreso,CASEN Biobío urbano,x_muros,cat,0.14895200400330275,,NA,0.2926031944985518,,0.0679001867255135,0.2926031944985518
+ingreso,CASEN Biobío urbano,x_piso,cat,0.03131028966023078,,NA,0.643642338115483,,0.0,0.643642338115483
+ingreso,CASEN Biobío urbano,x_edad_jefe,num,,-0.06731427856294725,,,1.8314165212825422,0.0,0.0
+ingreso,CASEN Biobío urbano,x_esc_jefe,num,,0.14574620726183563,,,0.622046443876082,0.3225258869461891,1.5498229983570182
+ingreso,CASEN Biobío urbano,x_tamano_hogar,num,,0.009232329162239936,,,0.3569674283101001,0.0,0.0
+ingreso,CASEN Biobío urbano,x_n_menores15,num,,0.01088301175426854,,,0.54963668083809,0.0,0.0
+ingreso,CASEN Biobío urbano,x_n_15a64,num,,0.018042487859174474,,,0.2671962600992564,0.0,0.0
+ingreso,CASEN Biobío urbano,x_n_65mas,num,,-0.027171114424906783,,,0.37263503785633223,0.0,0.0
+ingreso,CASEN Biobío urbano,x_n_ocupados,num,,0.031248132132083974,,,0.3281729026575653,0.0,0.0
+ingreso,CASEN Biobío urbano,x_dormitorios,num,,-0.22743481823273193,,,0.1913989058080252,0.08487523340689188,2.7536882399769644
+licencia,EOD 10 comunas,x_sexo,cat,0.0022093121316589526,,,0.0,,0.0,0.0
+licencia,EOD 10 comunas,x_parentesco,cat,0.047987103031424824,,,0.0,,0.0,0.0
+licencia,EOD 10 comunas,x_educ,cat,0.0688243450364978,,NA,1.124957849953007,,0.0,1.124957849953007
+licencia,EOD 10 comunas,x_activ,cat,0.1277248957480328,,NA,1.4359713881893774,,0.052214363696776955,1.4359713881893774
+licencia,EOD 10 comunas,x_tipo_hogar,cat,0.0752964406978072,,,0.0,,0.0,0.0
+licencia,EOD 10 comunas,x_tipo_vivienda,cat,0.08557855526052809,,,0.0,,0.0,0.0
+licencia,EOD 10 comunas,x_comuna,cat,0.24146724220892252,,,0.0,,0.0,0.0
+licencia,EOD 10 comunas,x_educ_max,cat,0.09286148986422192,,NA,0.1596320928664184,,0.0,0.1596320928664184
+licencia,EOD 10 comunas,x_edad,num,,-0.12648575987763352,,,0.4085864129771923,0.0,0.0
+licencia,EOD 10 comunas,x_tamano_hogar,num,,0.0036787367518639497,,,0.5120782304872187,0.0,0.0
+licencia,EOD 10 comunas,x_n_menores18,num,,0.05899652368103236,,,0.32087844285171074,0.0,0.0
+licencia,EOD 10 comunas,x_n_18a64,num,,0.03069656272396363,,,0.6087542957175552,0.0,0.0
+licencia,EOD 10 comunas,x_n_65mas,num,,-0.12823128259388888,,,0.06474964665705286,0.0,0.0
+licencia,EOD 10 comunas,x_n_ocupados,num,,0.18200249921869854,,,0.8612958538702711,0.0,0.0
+licencia,EOD 6 comunas,x_sexo,cat,0.0044490422158526,,,0.0,,0.0,0.0
+licencia,EOD 6 comunas,x_parentesco,cat,0.0450427546385967,,,0.0,,0.0,0.0
+licencia,EOD 6 comunas,x_educ,cat,0.06086946639975827,,NA,1.124957849953007,,0.0,1.124957849953007
+licencia,EOD 6 comunas,x_activ,cat,0.11898914948180424,,NA,1.4359713881893774,,0.06397952655150352,1.4359713881893774
+licencia,EOD 6 comunas,x_tipo_hogar,cat,0.07310209959611988,,,0.0,,0.0,0.0
+licencia,EOD 6 comunas,x_tipo_vivienda,cat,0.06644930482920117,,otro,1.1027169740929668,,0.0,0.0
+licencia,EOD 6 comunas,x_comuna,cat,0.00922430956401725,,,0.0,,0.0,0.0
+licencia,EOD 6 comunas,x_educ_max,cat,0.07409704139751694,,NA;sin_educ,0.409841946291872,,0.0,0.1596320928664184
+licencia,EOD 6 comunas,x_edad,num,,-0.12188388346119529,,,0.4085864129771923,0.0,0.0
+licencia,EOD 6 comunas,x_tamano_hogar,num,,0.00727202977486853,,,0.5120782304872187,0.0,0.0
+licencia,EOD 6 comunas,x_n_menores18,num,,0.08219028178573645,,,0.32087844285171074,0.0,0.0
+licencia,EOD 6 comunas,x_n_18a64,num,,0.02292679630331448,,,0.6087542957175552,0.0,0.0
+licencia,EOD 6 comunas,x_n_65mas,num,,-0.13667613056980338,,,0.06474964665705286,0.0,0.0
+licencia,EOD 6 comunas,x_n_ocupados,num,,0.149537970142045,,,0.21792471104797573,0.0,0.0
+vehiculos,EOD 10 comunas,x_sexo_jefe,cat,0.10460449968814334,,,0.0,,0.0,0.0
+vehiculos,EOD 10 comunas,x_educ_jefe,cat,0.08321917837573836,,NA,0.6914920645674892,,0.0,0.6914920645674892
+vehiculos,EOD 10 comunas,x_activ_jefe,cat,0.11479124695827682,,NA,0.6792120462744965,,0.03613151872817054,0.6792120462744965
+vehiculos,EOD 10 comunas,x_educ_max,cat,0.09231319534051391,,NA,0.2739714426057352,,0.0,0.2739714426057352
+vehiculos,EOD 10 comunas,x_tipo_hogar,cat,0.08009341838454803,,,0.0,,0.0,0.0
+vehiculos,EOD 10 comunas,x_tipo_vivienda,cat,0.10946678145975001,,otro,1.5536340385169125,,0.0,0.0
+vehiculos,EOD 10 comunas,x_comuna,cat,0.23959030169530482,,,0.0,,0.0,0.0
+vehiculos,EOD 10 comunas,x_edad_jefe,num,,-0.24216395876296476,,,1.3931469028946966,0.0,0.0
+vehiculos,EOD 10 comunas,x_tamano_hogar,num,,-0.10006815414307003,,,0.3569674283101001,0.0,0.0
+vehiculos,EOD 10 comunas,x_n_menores18,num,,0.022176940435162447,,,0.2079134131675672,0.0,0.0
+vehiculos,EOD 10 comunas,x_n_18a64,num,,-0.04138217809050396,,,0.6813292908077712,0.0,0.0
+vehiculos,EOD 10 comunas,x_n_65mas,num,,-0.17775454818211808,,,0.37263503785633223,0.0,0.0
+vehiculos,EOD 10 comunas,x_n_ocupados,num,,0.14059572961694294,,,0.3281729026575653,0.0,0.0
+vehiculos,EOD 6 comunas,x_sexo_jefe,cat,0.10609722322666695,,,0.0,,0.0,0.0
+vehiculos,EOD 6 comunas,x_educ_jefe,cat,0.06294529311601936,,NA,0.6914920645674892,,0.0,0.6914920645674892
+vehiculos,EOD 6 comunas,x_activ_jefe,cat,0.10094347764322686,,NA;otra,2.931536780772032,,0.032749304077288356,0.6792120462744965
+vehiculos,EOD 6 comunas,x_educ_max,cat,0.07605353225883288,,NA;sin_educ,0.7054658784871017,,0.0,0.2739714426057352
+vehiculos,EOD 6 comunas,x_tipo_hogar,cat,0.07705518523880948,,,0.0,,0.0,0.0
+vehiculos,EOD 6 comunas,x_tipo_vivienda,cat,0.08471750332341714,,otro,1.5536340385169125,,0.0,0.0
+vehiculos,EOD 6 comunas,x_comuna,cat,0.010546348876869126,,,0.0,,0.0,0.0
+vehiculos,EOD 6 comunas,x_edad_jefe,num,,-0.2395789285500249,,,1.2923660631108251,0.0,0.0
+vehiculos,EOD 6 comunas,x_tamano_hogar,num,,-0.08907937929520596,,,0.3569674283101001,0.0,0.0
+vehiculos,EOD 6 comunas,x_n_menores18,num,,0.04699135738336396,,,0.2079134131675672,0.0,0.0
+vehiculos,EOD 6 comunas,x_n_18a64,num,,-0.04302605876801218,,,0.1842002743948915,0.0,0.0
+vehiculos,EOD 6 comunas,x_n_65mas,num,,-0.18384244060625973,,,0.37263503785633223,0.0,0.0
+vehiculos,EOD 6 comunas,x_n_ocupados,num,,0.11399782785342903,,,0.3281729026575653,0.0,0.0

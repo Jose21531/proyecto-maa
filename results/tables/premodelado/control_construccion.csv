@@ -1,0 +1,24 @@
+control,valor,esperado,ok
+personas sintéticas,721364,721364.0,True
+personas sintéticas sin fila censal,0,0.0,True
+parentesco/sexo/edad distintos al Censo,0,0.0,True
+unidades hogar,236549,236549.0,True
+hogares particulares,236156,236156.0,True
+personas en hogares particulares,711884,,
+personas en unidades colectivas (fuera del universo de modelos),9480,9480.0,True
+filas aplicación ingreso (hogares),236156,236156.0,True
+hogares sin jefatura,0,0.0,True
+filas aplicación licencia (personas),711884,711884.0,True
+filas aplicación vehículos (hogares),236156,236156.0,True
+personas CASEN Biobío,21532,21532.0,True
+hogares CASEN Biobío,7177,7177.0,True
+tamaño derivado = numper CASEN,7177,7177.0,True
+personas EOD,26328,26328.0,True
+hogares EOD,8303,8303.0,True
+hogares EOD sin comuna homologada,0,0.0,True
+casen_ingreso: pesos entre predictores,0,0.0,True
+eod_licencia: pesos entre predictores,0,0.0,True
+eod_vehiculos: pesos entre predictores,0,0.0,True
+censo_hogares_ingreso: pesos entre predictores,0,0.0,True
+censo_personas_eod: pesos entre predictores,0,0.0,True
+censo_hogares_eod: pesos entre predictores,0,0.0,True
