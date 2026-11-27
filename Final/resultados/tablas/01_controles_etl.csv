@@ -1,0 +1,19 @@
+control,valor,esperado,ok
+personas de la población sintética,721364,721364.0,True
+zonas censales cubiertas,231,231.0,True
+zonas que no son urbanas (AREA≠1),0,0.0,True
+zonas fuera de las 6 comunas,0,0.0,True
+personas sintéticas sin registro censal,0,0.0,True
+parentesco/sexo/edad distintos al Censo,0,0.0,True
+hogares particulares,236156,236156.0,True
+hogares Censo (aplicación),236156,236156.0,True
+personas Censo ≥18 (aplicación),547739,,
+"hogares CASEN (6 comunas, urbano)",2920,2920.0,True
+hogares CASEN sin factor comunal,0,,
+hogares CASEN sin ingreso,0,0.0,True
+hogares EOD (6 comunas),6107,6107.0,True
+hogares EOD sin tramo de ingreso (código 9),214,,
+personas EOD ≥18,15370,,
+manzanas INE en las zonas de la población,6608,,
+zonas con al menos una manzana INE,231,231.0,True
+viviendas sin punto asignado,0,0.0,True

@@ -1,0 +1,12 @@
+nivel,variable,casen_censo,eod_censo
+hogar,edad_jefe,0.09,0.1
+hogar,educ_max,0.085,0.076
+hogar,n_ocupados,0.033,0.048
+hogar,sexo_jefe,0.018,0.106
+hogar,tam_hogar,0.047,0.062
+hogar,tipo_vivienda,0.038,0.085
+persona,actividad,,0.12
+persona,edad_tramo,,0.058
+persona,educ,,0.061
+persona,parentesco,,0.046
+persona,sexo,,0.006

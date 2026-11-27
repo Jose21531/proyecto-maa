@@ -1,0 +1,10 @@
+{
+  "k_optima": 20,
+  "criterio": "ninguna realización cumple todos los IC 1D; k* = máximo de celdas 1D dentro del IC (6/7) y luego mínimo RMSE cruzado",
+  "realizaciones": 30,
+  "admisibles": 0,
+  "hogares": 236156,
+  "personas_18": 547739,
+  "pct_cautivos_kstar": 21.622571520520335,
+  "pct_cautivos_media_30": 21.52053444898005
+}

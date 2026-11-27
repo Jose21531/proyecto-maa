@@ -99,3 +99,28 @@
 - Decidir versionado de `data/processed/` y eliminación de la copia `CASEN/`.
 - Actualizar `requirements.txt` y la versión de Python (inicio de FASE 2).
 - Consultas docentes vigentes: Macro-F1, estrategia estocástica del ingreso y validaciones distribucionales prioritarias.
+
+## 27/11/2026
+
+### Avances
+- **Trabajo final en `Final/`**: cuatro notebooks secuenciales (`01_etl_homologacion`, `02_modelos_5cv`, `03_montecarlo_encadenado`, `04_validacion_ic_cruces`) y el visor `app_visor.py` (Streamlit). Implementan la metodología definitiva: familia de 4 modelos (Dummy, cubo empírico, KDE y XGBoost + Optuna), 30 realizaciones Monte Carlo y validación con IC de diseño complejo (`samplics`). Detalle en `Final/README.md`.
+- Cartografía oficial de manzanas del INE (Censo 2017) recortada a las 6 comunas (`data/Censo/cartografia_ine/`). Calzan 6.608 de 6.611 manzanas de las 231 zonas.
+- Se actualizó `requirements.txt` al entorno real (Python 3.14, pandas 3, optuna, samplics, streamlit, plotly).
+
+### Decisiones
+- Ingreso como **3 tramos EOD**: umbrales 2015 × 1,068 (IPC) aplicados a `yautcorh`. Con ese puente, CASEN queda en 40/44/16% y la EOD declara 51/36/9%. El desfase se documenta como limitación.
+- Índice de cautividad: hogar en **tramo bajo**, sin automóvil y sin adultos con licencia.
+- **Sin test set**: 5-fold CV sobre el 100% de cada encuesta (indicación docente del 26/11). La validación final es distribucional.
+- Universo de entrenamiento: CASEN y EOD restringidas a las 6 comunas (urbano en CASEN); licencia ≥ 18 años.
+- Localización para el visor: manzana INE sorteada dentro de la zona (∝ viviendas censadas) y punto uniforme; los hogares de una vivienda comparten punto. No se usa la manzana de Moreno.
+- **Licencia condicionada a los vehículos del hogar y eliminación de la regla D.** Al sortear la licencia sin conocer los autos, la regla D forzaba licencias en ~15% de los hogares (en la EOD, solo el 6,8% de los hogares con auto no tiene licencia).
+- **Licencia en dos etapas (C1 hogar → C2 persona).** Aun condicionando a los autos, el modelo por persona sortea a los adultos de un hogar como independientes. Con él, 13,4% de los hogares con auto quedaba sin licencia, la tasa total (36,6%) superaba el IC de la EOD [34,0–36,1] y ninguna realización resultaba admisible. C1 sortea si el hogar tiene algún adulto con licencia; C2 sortea quiénes, con muestreo por rechazo (modelo *hurdle*). C2 se entrena con todos los adultos. Una primera versión lo entrenaba solo con hogares con licencia, lo que condicionaba dos veces y llevaba la tasa a 38,8%; verificado en la EOD: +6,8% de licencias frente a +0,4% del *hurdle*.
+- Rangos de Optuna ampliados donde el óptimo tocaba el borde (`learning_rate` ≤ 0,8, `n_estimators` ≤ 3000, `max_depth` ≤ 12, `min_child_weight` ≤ 200, `reg_lambda` ≤ 300) y **60 ensayos**: con 30 ensayos en el espacio ampliado, el buscador no convergía (log_loss de ingreso 0,716 frente a 0,707). Profundidad 1 y `subsample` = 1 se tratan como límites naturales.
+- Entrenamiento sin re-balanceo de clases (el Monte Carlo sortea desde `predict_proba`). F1 con regla de decisión balanceada y umbral de licencia con `TunedThresholdClassifierCV`.
+
+### Resultados finales (corrida con 60 ensayos)
+- XGBoost + Optuna gana en los 4 targets (ingreso log_loss 0,707; autos F1 macro 0,513; licencia hogar AP 0,935; licencia persona AP 0,818).
+- 0/30 realizaciones admisibles: todas cumplen los IC de ingreso y vehículos, pero la licencia queda en 36,8–37,1% frente al IC de la EOD [34,0–36,1]. Se aplica la regla de respaldo (máximo de celdas 1D en el IC y luego RMSE cruzado) → k* = 20.
+- Frente a la corrida de 30 ensayos (licencia dentro del IC), mejora fuertemente el cruce Ingreso × Vehículos (RMSE 10,7 → 4,2 pp). Se prefiere esta corrida porque prioriza los cruces.
+- Hogares cautivos: 21,6% (k*). Por comuna, de 19,3% (San Pedro de la Paz) a 24,2% (Penco); por zona censal, hasta 33,6%.
+

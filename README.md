@@ -1,5 +1,7 @@
 # Proyecto semestral · Machine Learning y Business Intelligence
 
+> **Trabajo final (27/11/2026): ver [Final/README.md](Final/README.md).** Contiene el flujo completo (ETL → modelos → Monte Carlo → validación) y el visor Streamlit del Índice de Cautividad del Transporte Público. Lo que sigue documenta las etapas previas (auditoría, EDA y especificación).
+
 **Integrantes:** Rayen Muñoz y José Luis Erices.
 
 ## Problema, usuario y producto

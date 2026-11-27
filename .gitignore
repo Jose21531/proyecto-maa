@@ -28,3 +28,9 @@ data/Synthetic Population*/personas_geo_v1.dbf
 
 # Datos derivados regenerables con scripts/construir_datasets.py (decisión de versionado pendiente).
 data/processed/
+
+# Trabajo final: tablas intermedias y modelos entrenados (regenerables con los notebooks de Final/)
+Final/datos/
+Final/modelos/
+# Zip nacional de manzanas del INE (91 MB); en el repo se versiona solo el recorte de las 6 comunas
+data/Censo/cartografia_ine/*.zip

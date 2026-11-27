@@ -1,0 +1,122 @@
+{
+  "ingreso": {
+    "target": "ingreso",
+    "nombre_modelo": "3_XGBoost + Optuna",
+    "predictores": [
+      "tam_hogar",
+      "tipo_vivienda",
+      "n_ocupados",
+      "educ_max",
+      "edad_jefe",
+      "sexo_jefe"
+    ],
+    "clases": [
+      "bajo",
+      "medio",
+      "alto"
+    ],
+    "n_entrenamiento": 2920,
+    "theta_kde": 0.5,
+    "xgb_params": {
+      "n_estimators": 1735,
+      "max_depth": 1,
+      "learning_rate": 0.03579317007681481,
+      "subsample": 0.8904788213287216,
+      "colsample_bytree": 0.40180291751204805,
+      "min_child_weight": 2.672841133392423,
+      "reg_lambda": 0.01086798251171889,
+      "reg_alpha": 0.1663672832155949
+    }
+  },
+  "autos": {
+    "target": "autos",
+    "nombre_modelo": "3_XGBoost + Optuna",
+    "predictores": [
+      "tam_hogar",
+      "tipo_vivienda",
+      "n_ocupados",
+      "educ_max",
+      "edad_jefe",
+      "sexo_jefe",
+      "tramo_ingreso"
+    ],
+    "clases": [
+      "0",
+      "1",
+      "2+"
+    ],
+    "n_entrenamiento": 5893,
+    "theta_kde": 0.5,
+    "xgb_params": {
+      "n_estimators": 2284,
+      "max_depth": 4,
+      "learning_rate": 0.0012429717630716478,
+      "subsample": 0.544111382819966,
+      "colsample_bytree": 0.5515224221335371,
+      "min_child_weight": 1.1894596671825375,
+      "reg_lambda": 0.058770067018408215,
+      "reg_alpha": 0.3582461379352087
+    }
+  },
+  "licencia_hogar": {
+    "target": "licencia_hogar",
+    "nombre_modelo": "3_XGBoost + Optuna",
+    "predictores": [
+      "tam_hogar",
+      "tipo_vivienda",
+      "n_ocupados",
+      "educ_max",
+      "edad_jefe",
+      "sexo_jefe",
+      "tramo_ingreso",
+      "autos"
+    ],
+    "clases": [
+      "no",
+      "sí"
+    ],
+    "n_entrenamiento": 5892,
+    "theta_kde": 0.5,
+    "xgb_params": {
+      "n_estimators": 2009,
+      "max_depth": 2,
+      "learning_rate": 0.004941318699251889,
+      "subsample": 0.47695630498105596,
+      "colsample_bytree": 0.7634801000705524,
+      "min_child_weight": 3.025436011523029,
+      "reg_lambda": 0.01670791696415663,
+      "reg_alpha": 0.09036377032756739
+    },
+    "umbral_f1": 0.42174243927001953
+  },
+  "licencia_persona": {
+    "target": "licencia_persona",
+    "nombre_modelo": "3_XGBoost + Optuna",
+    "predictores": [
+      "edad_tramo",
+      "sexo",
+      "educ",
+      "actividad",
+      "parentesco",
+      "tramo_ingreso",
+      "autos"
+    ],
+    "clases": [
+      "no",
+      "sí"
+    ],
+    "n_entrenamiento": 14957,
+    "theta_kde": 0.5,
+    "xgb_params": {
+      "n_estimators": 2335,
+      "max_depth": 5,
+      "learning_rate": 0.008920369221441021,
+      "subsample": 0.7348014842261483,
+      "colsample_bytree": 0.7423081664416009,
+      "min_child_weight": 117.20418286644886,
+      "reg_lambda": 0.008896744484148737,
+      "reg_alpha": 0.0172562257427699
+    },
+    "umbral_f1": 0.3820328116416931
+  }
+}

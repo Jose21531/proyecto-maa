@@ -1,0 +1,13 @@
+target,metrica,ganador,rival,ganador_media,rival_media,folds_ganados
+ingreso,log_loss,3_XGBoost + Optuna,0_Dummy (prior),0.7068,1.0105,5/5
+ingreso,log_loss,3_XGBoost + Optuna,1_Cubo empírico,0.7068,0.8566,5/5
+ingreso,log_loss,3_XGBoost + Optuna,2_KDE generativo,0.7068,0.754,5/5
+autos,f1_macro,3_XGBoost + Optuna,0_Dummy (prior),0.5127,0.2283,5/5
+autos,f1_macro,3_XGBoost + Optuna,1_Cubo empírico,0.5127,0.4532,5/5
+autos,f1_macro,3_XGBoost + Optuna,2_KDE generativo,0.5127,0.4837,5/5
+licencia_hogar,average_precision,3_XGBoost + Optuna,0_Dummy (prior),0.9351,0.5803,5/5
+licencia_hogar,average_precision,3_XGBoost + Optuna,1_Cubo empírico,0.9351,0.855,5/5
+licencia_hogar,average_precision,3_XGBoost + Optuna,2_KDE generativo,0.9351,0.9311,4/5
+licencia_persona,average_precision,3_XGBoost + Optuna,0_Dummy (prior),0.8179,0.3475,5/5
+licencia_persona,average_precision,3_XGBoost + Optuna,1_Cubo empírico,0.8179,0.7507,5/5
+licencia_persona,average_precision,3_XGBoost + Optuna,2_KDE generativo,0.8179,0.8079,5/5
