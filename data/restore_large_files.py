@@ -8,14 +8,14 @@ import shutil
 
 
 ROOT = Path(__file__).resolve().parent
-PERSONAS_GZ = ROOT / "Censo/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv.gz"
+PERSONAS_GZ = ROOT / "CENSO/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv.gz"
 PERSONAS_SHA256 = "e64194628fde3362f1ecd30ca60f3fc4e15cdb4e5de3c9de7f585c399d1aa8aa"
 ORIGINAL_SIZES = {
-    "Casen/casen_2017.dta/casen_2017.dta": 594605092,
-    "Censo/csv-hogares-censo-2017/microdato_censo2017-hogares/Microdato_Censo2017-Hogares.csv": 194343312,
-    "Censo/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv": 2631578367,
-    "Censo/csv-viviendas-censo-2017/microdato_censo2017-viviendas/Microdato_Censo2017-Viviendas.csv": 379973627,
-    "Synthetic Population - Concepción/personas_geo_v1.dbf": 104598070,
+    "CASEN/casen_2017.dta/casen_2017.dta": 594605092,
+    "CENSO/csv-hogares-censo-2017/microdato_censo2017-hogares/Microdato_Censo2017-Hogares.csv": 194343312,
+    "CENSO/csv-personas-censo-2017/microdato_censo2017-personas/Microdato_Censo2017-Personas.csv": 2631578367,
+    "CENSO/csv-viviendas-censo-2017/microdato_censo2017-viviendas/Microdato_Censo2017-Viviendas.csv": 379973627,
+    "POBLACION_SINTETICA/personas_geo_v1.dbf": 104598070,
 }
 
 

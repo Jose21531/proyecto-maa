@@ -124,3 +124,29 @@
 - Frente a la corrida de 30 ensayos (licencia dentro del IC), mejora fuertemente el cruce Ingreso × Vehículos (RMSE 10,7 → 4,2 pp). Se prefiere esta corrida porque prioriza los cruces.
 - Hogares cautivos: 21,6% (k*). Por comuna, de 19,3% (San Pedro de la Paz) a 24,2% (Penco); por zona censal, hasta 33,6%.
 
+
+## 29/11/2026
+
+### Avances
+- **Diseño muestral de la EOD revisado** en el Informe de Avance N.º 3 de SECTRA (sección 7.5): muestra bietápica con estrato comuna × tipo de manzana (hasta 100 / más de 100 viviendas) y manzana como conglomerado. La manzana se obtiene del folio (`Folio // 10`).
+- **Notebook 05** (`05_red_cobertura_rutas.ipynb`) y módulo `rutas.py`: cobertura de hogares cautivos por la red de taxibuses y Biotrén 2015 y por recorridos propuestos.
+- **Visor para planificadores**: filtros horizontales, un solo indicador (% de hogares cautivos con escala fija 0–40%), lista ordenable con resaltado en el mapa y pestaña para evaluar recorridos (red 2015 o KML/KMZ de Google Earth) con comparación de hogares cautivos totales y por km.
+- Experimentos aparte, sin cambiar el flujo: (1) entrenar, ajustar Optuna y elegir modelos con las métricas ponderadas por los factores de expansión no mejora la CV (diferencias ≤ 0,003) y aleja más la licencia de su IC; (2) el diseño real de la EOD ensancha sus IC hasta 21% sin cambiar k*.
+
+### Decisiones
+- **Ubicación de Moreno (2021)** en lugar del sorteo propio de manzana: el objetivo es enriquecer su población. Sus personas por manzana correlacionan 0,98 con el conteo del INE.
+- **IC de Korn–Graubard** (Clopper–Pearson con n efectivo del diseño) en todas las celdas: es la versión de diseño complejo de la regla del 3 y evita los IC degenerados de Taylor cuando p̂ = 0 o 1. k* y el índice de cautividad no cambian.
+- **Diseño real de la EOD** en los IC (estrato comuna × tipo de manzana, conglomerado manzana). La licencia sigue fuera del IC, pero por 0,5 pp en vez de 0,7.
+- **No se usan las métricas ponderadas** para Optuna ni para elegir modelos.
+- **Cobertura** = franja de 100, 300 o 500 m de ancho total con la ruta al centro e interpolación areal por manzana. Se descartó generar rutas automáticas sobre la red vial: el catastro de calles no trae el sentido de tránsito.
+- **Trazados de taxibuses** desde los archivos individuales por línea: la capa total del catastro tiene las etiquetas de línea corridas respecto de las geometrías (detectado al revisar la línea 24MF, San Remo).
+
+## 30/11/2026
+
+### Avances
+- **Repositorio reorganizado:** visor y módulos en `app/`; datos por fuente en `data/CASEN`, `data/CENSO`, `data/EOD` y `data/POBLACION_SINTETICA`; notebooks finales en `notebooks/` y los del avance en `notebooks/avance/`; resultados finales en `results/final/`; documentos del avance en `docs/avance/`. La carpeta `Final/` desaparece y su README se integra al README principal.
+- Los datos que el flujo no usa se retiraron de la versión actual (siguen en el historial de Git).
+- **RPS** (*ranked probability score*) reportado para los targets ordinales (ingreso y vehículos) en el notebook 02, junto con la tabla de predictores X_hogar y X_persona. La selección de modelos no cambia.
+
+### Decisiones
+- El visor de la entrega final es el simplificado para planificadores (`app/app_visor.py`). El visor anterior queda en el historial de Git.

@@ -1,0 +1,25 @@
+control,valor,esperado,ok
+personas de la población sintética,721364.0,721364.0,True
+zonas censales cubiertas,231.0,231.0,True
+zonas que no son urbanas (AREA≠1),0.0,0.0,True
+zonas fuera de las 6 comunas,0.0,0.0,True
+personas sintéticas sin registro censal,0.0,0.0,True
+parentesco/sexo/edad distintos al Censo,0.0,0.0,True
+hogares particulares,236156.0,236156.0,True
+hogares Censo (aplicación),236156.0,236156.0,True
+personas Censo ≥18 (aplicación),547739.0,,
+"hogares CASEN (6 comunas, urbano)",2920.0,2920.0,True
+hogares CASEN sin factor comunal,0.0,,
+hogares CASEN sin ingreso,0.0,0.0,True
+hogares EOD (6 comunas),6107.0,6107.0,True
+hogares EOD sin tramo de ingreso (código 9),214.0,,
+personas EOD ≥18,15370.0,,
+manzanas INE en las zonas de la población,6608.0,,
+zonas con al menos una manzana INE,231.0,231.0,True
+viviendas sin punto de Moreno,0.0,0.0,True
+viviendas con manzana fuera de la cartografía INE,0.0,0.0,True
+viviendas con manzana de otra zona censal,0.0,0.0,True
+hogares sin personas en la población de Moreno,0.0,0.0,True
+manzanas con personas de Moreno,6555.0,,
+correlación personas por manzana Moreno vs INE,0.982,,
+mediana |Moreno − INE| (personas por manzana),5.0,,
