@@ -12,7 +12,9 @@ visor permite medir **cuántos hogares cautivos cubre un recorrido de transporte
 > **Resultado principal:** el 21,6% de los hogares urbanos de las 6 comunas (51.063 de 236.156) son cautivos del
 > transporte público. La red de taxibuses y Biotrén de 2015 deja fuera de una franja de 300 m a unos 12.600 de ellos.
 >
-> **Ver el resultado sin ejecutar nada:** `streamlit run app/app_visor.py` (los insumos del visor están versionados).
+> **Ver el resultado sin instalar nada:** el visor está publicado en
+> **[cautividad-gran-concepcion.streamlit.app](https://cautividad-gran-concepcion.streamlit.app/)**. También se puede abrir
+> localmente con `streamlit run app/app_visor.py` (los insumos del visor están versionados).
 
 ## Contenido
 
@@ -103,7 +105,8 @@ notebook 02 tarda alrededor de una hora por la búsqueda de Optuna:
 .\.venv\Scripts\jupyter.exe execute --inplace notebooks\01_etl_homologacion.ipynb notebooks\02_modelos_5cv.ipynb notebooks\03_montecarlo_encadenado.ipynb notebooks\04_validacion_ic_cruces.ipynb notebooks\05_red_cobertura_rutas.ipynb
 ```
 
-Abrir el visor:
+Abrir el visor localmente (la versión publicada está en
+[cautividad-gran-concepcion.streamlit.app](https://cautividad-gran-concepcion.streamlit.app/)):
 
 ```powershell
 .\.venv\Scripts\streamlit.exe run app\app_visor.py
@@ -279,6 +282,9 @@ Entre zonas censales el índice va de 3,5% a 33,6% (mediana 23,4%): esa es la es
 500 m al 88,6%. Con 300 m, Penco (67,0%) y Chiguayante (69,3%) son las comunas peor cubiertas y Hualpén la mejor (91,3%).
 
 ## 7. Visor
+
+**En línea:** [cautividad-gran-concepcion.streamlit.app](https://cautividad-gran-concepcion.streamlit.app/) (Streamlit
+Community Cloud; instala solo las librerías de `app/requirements.txt`).
 
 `app/app_visor.py` tiene tres pestañas, con filtros de comuna, nivel territorial (zona censal o manzana) y tamaño mínimo
 de las unidades:
