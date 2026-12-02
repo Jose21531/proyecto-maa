@@ -265,7 +265,8 @@ ingreso es más plana que en la EOD y la licencia queda 0,5 pp sobre su IC; ambo
 hereda la distribución de ingreso de la CASEN 2017 (40/44/16), con menos hogares de tramo bajo que la EOD 2015 (51/36/9).
 Ninguna de las 30 realizaciones cumple los 7 marginales; todas fallan solo en licencia.
 
-**Índice de cautividad.** 21,6% de los hogares (k\*; entre 21,1% y 21,8% en las 30 realizaciones).
+**Índice de cautividad.** 21,6% de los hogares (k\*; entre 21,4% y 21,7% en las 30 realizaciones, media 21,5% con
+IC 95% de 21,50%–21,55%).
 
 | Comuna | Hogares | % cautivos | Rango 30 realizaciones |
 |---|---|---|---|
